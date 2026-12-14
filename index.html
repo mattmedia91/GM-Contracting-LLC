@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <meta name="description" content="G&M Contracting LLC — Working Since 1996. Custom Interior & Exterior Design, General Renovations & Home Rehab, Landscape, Patios & Decks, Trimwork & Cabinetry.">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean architectural typography -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +34,9 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             background-color: #080808;
             color: #f4f4f5;
@@ -69,11 +72,8 @@
             <!-- Brand Mini Lockup -->
             <a href="#top" class="flex items-center gap-3 group">
                 <svg class="w-11 h-9 flex-shrink-0" viewBox="0 0 140 105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="G&M Contracting Logo">
-                    <!-- White roof & chimney -->
                     <path d="M12 52 L54 14 L82 40 L82 24 L98 24 L98 40 L122 40" stroke="#F4F4F5" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
-                    <!-- White left wall -->
                     <path d="M26 40 L26 74" stroke="#F4F4F5" stroke-width="9" stroke-linecap="square"/>
-                    <!-- Slate Blue Foundation Curve -->
                     <path d="M26 74 C26 88, 34 92, 48 92 L116 92" stroke="#4E8098" stroke-width="10" stroke-linecap="round"/>
                 </svg>
                 <div class="leading-tight">
@@ -101,7 +101,7 @@
         </div>
     </header>
 
-    <!-- Hero Section (Inspired directly by your business card design) -->
+    <!-- Hero Section -->
     <section id="top" class="relative overflow-hidden architectural-grid border-b border-gm-border">
         <!-- Subtle Isometric Wireframe House SVG Watermark in Background -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07]">
@@ -114,7 +114,6 @@
                 <rect x="215" y="215" width="45" height="65" transform="skewY(22)" />
                 <rect x="340" y="345" width="45" height="65" transform="skewY(-22)" />
                 <rect x="415" y="345" width="45" height="65" transform="skewY(-22)" />
-                <!-- Scaffolding lines -->
                 <line x1="60" y1="140" x2="60" y2="360" />
                 <line x1="540" y1="140" x2="540" y2="360" />
                 <line x1="50" y1="220" x2="300" y2="320" />
@@ -123,7 +122,7 @@
         </div>
 
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-            <!-- Full Brand Mark Lockup (Matching 5996.png) -->
+            <!-- Full Brand Mark Lockup -->
             <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 bg-gm-charcoal/90 border border-gm-border px-7 py-6 rounded-2xl mb-10 shadow-2xl">
                 <svg class="w-28 h-24 flex-shrink-0" viewBox="0 0 140 105" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 52 L54 14 L82 40 L82 24 L98 24 L98 40 L122 40" stroke="#F4F4F5" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter"/>
@@ -139,7 +138,7 @@
                 </div>
             </div>
 
-            <!-- Core Services Headline Stack (Matching 5997.png) -->
+            <!-- Core Services Headline Stack -->
             <div class="max-w-3xl mx-auto space-y-2.5 sm:space-y-3 mb-10">
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                     Custom Interior &amp; Exterior Design
@@ -260,7 +259,7 @@
 
             <!-- Interactive Quote Intake Card -->
             <div class="bg-gm-card border border-gm-border rounded-2xl p-6 sm:p-10 shadow-2xl">
-                <form id="gmQuoteForm" class="space-y-6">
+                <form id="gmQuoteForm" action="javascript:void(0);" class="space-y-6">
                     <!-- Client Information Group -->
                     <div>
                         <h3 class="text-sm font-bold uppercase tracking-wider text-gm-slate border-b border-gm-border pb-2 mb-4">
@@ -350,9 +349,6 @@
                         </button>
                     </div>
 
-                    <!-- Hidden iframe target for reliable cross-browser Google Apps Script submission -->
-                    <iframe name="gm_hidden_iframe" id="gm_hidden_iframe" style="display:none;"></iframe>
-
                     <!-- Form Status / Action Drawer (Appears on Submit) -->
                     <div id="formSuccessBox" class="hidden rounded-xl bg-gm-black border border-gm-slate/60 p-5 space-y-4">
                         <div class="flex items-start gap-3">
@@ -360,9 +356,9 @@
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-base">Quote Request Ready!</h4>
+                                <h4 class="font-bold text-white text-base">Quote Request Sent!</h4>
                                 <p id="statusDescription" class="text-sm text-neutral-300 mt-1">
-                                    Your project details have been formatted. Choose how you'd like to send them directly to G&amp;M Contracting LLC:
+                                    Your quote request has been logged. You can also send a direct copy via Email or Text below:
                                 </p>
                             </div>
                         </div>
@@ -459,28 +455,19 @@
                 <span class="text-xs text-neutral-500 hidden md:inline">&bull; Working Since 1996 &bull; Build With Us</span>
             </div>
             <p class="text-xs text-neutral-500">
-                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.5</span>
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.6</span>
             </p>
         </div>
     </footer>
 
     <!-- Quote Intake & Lead Routing Script -->
     <script>
-        /**
-         * =====================================================================
-         * G&M CONTRACTING LLC — LEAD ROUTING CONFIGURATION
-         * =====================================================================
-         * 1. businessPhone: Your cell/office number (digits only with country code) for SMS links
-         * 2. businessEmail: Email address where quote inquiries should be sent
-         * 3. googleSheetWebhookUrl: Optional Google Apps Script Web App URL to auto-log rows into Google Sheets
-         */
         const GM_CONFIG = {
             businessPhone: "13292456454",
             businessEmail: "mattmedia91@gmail.com",
             googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbwE340qRtiSs8sTrR-r42xWynWfgvQZxLT22kihDCe-64jQ7bGFNNW01dQAC7mOxiSYyw/exec"
         };
 
-        // Set current footer year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
         const quoteForm = document.getElementById('gmQuoteForm');
@@ -497,22 +484,56 @@
 
         quoteForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-// ... existing code ... -->
+            e.stopPropagation();
+
+            // Blur active input so mobile keyboard closes cleanly without jumping to top
+            if (document.activeElement) {
+                document.activeElement.blur();
+            }
+
+            const formData = {
+                timestamp: new Date().toLocaleString(),
+                name: document.getElementById('clientName').value.trim(),
+                phone: document.getElementById('clientPhone').value.trim(),
+                email: document.getElementById('clientEmail').value.trim(),
+                location: document.getElementById('jobLocation').value.trim(),
+                service: document.getElementById('serviceType').value,
+                timeline: document.getElementById('timeline').value,
+                budget: document.getElementById('budgetRange').value,
+                details: document.getElementById('jobDetails').value.trim()
+            };
+
+            latestFormattedSummary =
+`NEW QUOTE REQUEST - G&M CONTRACTING LLC
+----------------------------------------
+Client: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+Job Location: ${formData.location}
+
+Service Needed: ${formData.service}
+Target Start: ${formData.timeline}
+Est. Budget: ${formData.budget}
+
 Project Details:
 ${formData.details}`;
 
-            // Compact SMS-friendly format so iPhone & Android Messages apps never truncate it
+            // Clean SMS summary (no '&' or special dashes so mobile carriers never truncate it)
+            const cleanName = formData.name.replace(/&/g, 'and');
+            const cleanService = formData.service.replace(/&/g, 'and');
+            const cleanDetails = formData.details.replace(/&/g, 'and');
+
             latestSmsSummary =
-`G&M Quote Request:
-Name: ${formData.name}
+`GM Quote Request:
+Name: ${cleanName}
 Phone: ${formData.phone}
 Town: ${formData.location}
-Job: ${formData.service}
+Job: ${cleanService}
 Start: ${formData.timeline} | Budget: ${formData.budget}
-Notes: ${formData.details}`;
+Notes: ${cleanDetails}`;
 
-            // Build mailto: and cross-platform sms: URIs (iOS uses &body=, Android uses ?body=)
-            const emailSubject = encodeURIComponent(`G&M Quote Request: ${formData.service} - ${formData.name}`);
+            // Build mailto: and cross-platform sms: URIs
+            const emailSubject = encodeURIComponent(`GM Quote Request: ${cleanService} - ${cleanName}`);
             const encodedBody = encodeURIComponent(latestFormattedSummary);
             const encodedSmsBody = encodeURIComponent(latestSmsSummary);
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -523,4 +544,51 @@ Notes: ${formData.details}`;
                 : `sms:+${GM_CONFIG.businessPhone}?body=${encodedSmsBody}`;
 
             submitBtn.disabled = true;
-// ... existing code ... -->
+            submitBtn.innerHTML = '<span>Sending Request...</span>';
+
+            if (GM_CONFIG.googleSheetWebhookUrl) {
+                try {
+                    const params = new URLSearchParams(formData);
+                    await fetch(`${GM_CONFIG.googleSheetWebhookUrl}?${params.toString()}`, {
+                        method: 'GET',
+                        mode: 'no-cors'
+                    });
+                    statusDescription.textContent = "Your quote request has been logged and sent to our team! You can also send a direct copy via Email or Text below:";
+                } catch (err) {
+                    statusDescription.textContent = "Your project details are formatted below. Tap Email or Text to send them straight to G&M Contracting LLC:";
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `
+                <span>Submit Quote Request</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            `;
+
+            // Show confirmation box and keep mobile viewport anchored right on it
+            formSuccessBox.classList.remove('hidden');
+            setTimeout(() => {
+                formSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 50);
+        });
+
+        copyQuoteBtn.addEventListener('click', async function () {
+            if (!latestFormattedSummary) return;
+            try {
+                await navigator.clipboard.writeText(latestFormattedSummary);
+                copyBtnText.textContent = "Copied!";
+                setTimeout(() => { copyBtnText.textContent = "Copy Summary"; }, 2500);
+            } catch (err) {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = latestFormattedSummary;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+                copyBtnText.textContent = "Copied!";
+                setTimeout(() => { copyBtnText.textContent = "Copy Summary"; }, 2500);
+            }
+        });
+    </script>
+</body>
+</html>
