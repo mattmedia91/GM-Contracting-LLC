@@ -459,7 +459,7 @@
                 <span class="text-xs text-neutral-500 hidden md:inline">&bull; Working Since 1996 &bull; Build With Us</span>
             </div>
             <p class="text-xs text-neutral-500">
-                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.4</span>
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.5</span>
             </p>
         </div>
     </footer>
@@ -493,102 +493,34 @@
         const submitBtn = document.getElementById('submitBtn');
 
         let latestFormattedSummary = "";
+        let latestSmsSummary = "";
 
         quoteForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-
-            // Gather values
-            const formData = {
-                timestamp: new Date().toLocaleString(),
-                name: document.getElementById('clientName').value.trim(),
-                phone: document.getElementById('clientPhone').value.trim(),
-                email: document.getElementById('clientEmail').value.trim(),
-                location: document.getElementById('jobLocation').value.trim(),
-                service: document.getElementById('serviceType').value,
-                timeline: document.getElementById('timeline').value,
-                budget: document.getElementById('budgetRange').value,
-                details: document.getElementById('jobDetails').value.trim()
-            };
-
-            // Format clean readable text for Email, SMS, or Clipboard
-            latestFormattedSummary =
-`NEW QUOTE REQUEST — G&M CONTRACTING LLC
-----------------------------------------
-Client: ${formData.name}
-Phone: ${formData.phone}
-Email: ${formData.email}
-Job Location: ${formData.location}
-
-Service: ${formData.service}
-Target Start: ${formData.timeline}
-Est. Budget: ${formData.budget}
-
+// ... existing code ... -->
 Project Details:
 ${formData.details}`;
 
-            // Build mailto: and sms: URIs
+            // Compact SMS-friendly format so iPhone & Android Messages apps never truncate it
+            latestSmsSummary =
+`G&M Quote Request:
+Name: ${formData.name}
+Phone: ${formData.phone}
+Town: ${formData.location}
+Job: ${formData.service}
+Start: ${formData.timeline} | Budget: ${formData.budget}
+Notes: ${formData.details}`;
+
+            // Build mailto: and cross-platform sms: URIs (iOS uses &body=, Android uses ?body=)
             const emailSubject = encodeURIComponent(`G&M Quote Request: ${formData.service} - ${formData.name}`);
             const encodedBody = encodeURIComponent(latestFormattedSummary);
+            const encodedSmsBody = encodeURIComponent(latestSmsSummary);
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
             sendEmailLink.href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
-            sendSmsLink.href = `sms:+${GM_CONFIG.businessPhone}?&body=${encodedBody}`;
+            sendSmsLink.href = isIOS
+                ? `sms:+${GM_CONFIG.businessPhone}&body=${encodedSmsBody}`
+                : `sms:+${GM_CONFIG.businessPhone}?body=${encodedSmsBody}`;
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Preparing Quote...</span>';
-
-            // If Google Sheet Webhook URL is set, submit via a real hidden HTML form into gm_hidden_iframe
-            if (GM_CONFIG.googleSheetWebhookUrl) {
-                try {
-                    const hiddenForm = document.createElement('form');
-                    hiddenForm.method = 'GET';
-                    hiddenForm.action = GM_CONFIG.googleSheetWebhookUrl;
-                    hiddenForm.target = 'gm_hidden_iframe';
-                    hiddenForm.style.display = 'none';
-
-                    Object.keys(formData).forEach((key) => {
-                        const input = document.createElement('input');
-                        input.type = 'hidden';
-                        input.name = key;
-                        input.value = formData[key];
-                        hiddenForm.appendChild(input);
-                    });
-
-                    document.body.appendChild(hiddenForm);
-                    hiddenForm.submit();
-                    setTimeout(() => hiddenForm.remove(), 2000);
-
-                    statusDescription.textContent = "Your project info has been logged directly into our estimating sheet. You can also send a copy via Email or Text below.";
-                } catch (err) {
-                    console.error("Sheet webhook error:", err);
-                    statusDescription.textContent = "Click 'Send via Email App' or 'Send via Text (SMS)' below to send your quote details directly to our phone/inbox.";
-                }
-            } else {
-                // Default behavior before Google Sheet URL is pasted: trigger Email app & show confirmation box
-                statusDescription.textContent = "Click 'Send via Email App' or 'Send via Text (SMS)' below to deliver your project details straight to G&M Contracting.";
-                window.location.href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
-            }
-
-            // Show success & quick-action buttons
-            formSuccessBox.classList.remove('hidden');
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>Submit Quote Request</span>';
-        });
-
-        // Copy to clipboard helper (iframe-safe)
-        copyQuoteBtn.addEventListener('click', function () {
-            if (!latestFormattedSummary) return;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = latestFormattedSummary;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
-
-            copyBtnText.textContent = 'Copied!';
-            setTimeout(() => {
-                copyBtnText.textContent = 'Copy Summary';
-            }, 2500);
-        });
-    </script>
-</body>
-</html>
+// ... existing code ... -->
