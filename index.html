@@ -526,7 +526,7 @@
                 <span class="text-xs text-neutral-500 hidden md:inline">&bull; Working Since 1996 &bull; Build With Us</span>
             </div>
             <p class="text-xs text-neutral-500">
-                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.9</span>
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v2.0</span>
             </p>
         </div>
     </footer>
@@ -550,6 +550,7 @@
                 description: "Complete structural wall framing, header reinforcement, and full wall assembly built to code.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Full Wall Construction"
             },
             {
@@ -558,6 +559,7 @@
                 description: "Structural exterior sheathing panels and taped weather-resistant barrier for moisture protection.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Wall Sheathing"
             },
             {
@@ -566,6 +568,7 @@
                 description: "Complete cavity and continuous thermal insulation upgrade for year-round energy efficiency.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Wall Insulation"
             },
             {
@@ -574,6 +577,7 @@
                 description: "Precision-fitted replacement windows with waterproof sill flashing, air sealing, and exterior trim.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Replacement Windows"
             },
             {
@@ -582,6 +586,7 @@
                 description: "Weather-tight exterior siding installation with custom trim wrap and crisp architectural detailing.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Exterior Siding"
             },
             {
@@ -590,6 +595,7 @@
                 description: "Full tear-off and rebuild combining new framing, sheathing, insulation, windows, and siding.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Exterior Envelope"
             },
             {
@@ -598,6 +604,7 @@
                 description: "Custom wood window casings, sills, and precision trim carpentry around new replacement windows.",
                 location: "Stillwater, NJ",
                 category: "Trim & Cabinetry",
+                rotate: 90,
                 fallbackSvg: "Stillwater Window Trimwork"
             },
             {
@@ -606,6 +613,7 @@
                 description: "Precision sill flashing, house wrap integration, and moisture-barrier detailing.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Weatherproofing"
             },
             {
@@ -614,6 +622,7 @@
                 description: "Clean corner post alignment, J-channel trim, and durable weather-resistant exterior cladding.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Siding Detail"
             },
             {
@@ -622,6 +631,7 @@
                 description: "Completed exterior transformation delivering lasting protection, insulation, and clean curb appeal.",
                 location: "Stillwater, NJ",
                 category: "Renovations",
+                rotate: 90,
                 fallbackSvg: "Stillwater Finished Exterior"
             }
         ];
@@ -659,13 +669,17 @@
 
             filteredPhotos.forEach((photo, idx) => {
                 const placeholder = createPlaceholderDataUri(photo.fallbackSvg || photo.title);
+                const isRotated90 = photo.rotate === 90;
+                const imgTransformClass = isRotated90
+                    ? "rotate-90 scale-[1.36] group-hover:scale-[1.43]"
+                    : "group-hover:scale-105";
                 const card = document.createElement('div');
                 card.className = "group bg-gm-card border border-gm-border hover:border-gm-slate/70 rounded-2xl overflow-hidden shadow-lg transition-all cursor-pointer flex flex-col";
                 card.innerHTML = `
                     <div class="relative aspect-[4/3] bg-gm-charcoal overflow-hidden">
                         <img src="${photo.src}" alt="${photo.title} - ${photo.location}" loading="lazy"
-                            onerror="this.onerror=null; this.src='${placeholder}';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            onerror="this.onerror=null; this.src='${placeholder}'; this.classList.remove('rotate-90', 'scale-[1.36]');"
+                            class="w-full h-full object-cover ${imgTransformClass} transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                         <span class="absolute top-3 left-3 bg-gm-black/85 backdrop-blur-sm border border-gm-border text-gm-slate text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                             ${photo.category}
@@ -697,9 +711,20 @@
             lightboxImg.onerror = function() {
                 this.onerror = null;
                 this.src = placeholder;
+                this.style.transform = '';
+                this.style.maxHeight = '75vh';
             };
             lightboxImg.src = photo.src;
             lightboxImg.alt = `${photo.title} - ${photo.location}`;
+            if (photo.rotate === 90) {
+                lightboxImg.style.transform = 'rotate(90deg)';
+                lightboxImg.style.maxHeight = '62vw';
+                lightboxImg.style.maxWidth = '72vh';
+            } else {
+                lightboxImg.style.transform = '';
+                lightboxImg.style.maxHeight = '75vh';
+                lightboxImg.style.maxWidth = '';
+            }
             lightboxBadge.textContent = photo.category;
             lightboxTitle.textContent = photo.title;
             lightboxLocation.innerHTML = `
