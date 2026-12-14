@@ -607,18 +607,15 @@ ${formData.details}`;
             document.getElementById('directEmailLink').href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
             document.getElementById('directSmsLink').href = `sms:+${GM_CONFIG.businessPhone}?&body=${encodedBody}`;
 
-            // If Google Sheet Webhook URL is set, POST data as standard form parameters so Google Apps Script parses e.parameter reliably
+            // If Google Sheet Webhook URL is set, send via GET query params + no-cors so Google Apps Script redirects never drop the payload
             if (GM_CONFIG.googleSheetWebhookUrl) {
                 try {
-                    const urlEncodedData = new URLSearchParams();
-                    Object.keys(formData).forEach(key => {
-                        urlEncodedData.append(key, formData[key]);
-                    });
+                    const queryParams = new URLSearchParams(formData).toString();
+                    const fullWebhookUrl = `${GM_CONFIG.googleSheetWebhookUrl}?${queryParams}`;
 
-                    await fetch(GM_CONFIG.googleSheetWebhookUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        body: urlEncodedData
+                    await fetch(fullWebhookUrl, {
+                        method: 'GET',
+                        mode: 'no-cors'
                     });
                     statusDescription.textContent = "Your project info has been logged directly into our estimating sheet. You can also send a copy via Email or Text below.";
                 } catch (err) {
