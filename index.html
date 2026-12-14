@@ -320,6 +320,73 @@
 
     <!-- Quote Intake Embed Section -->
     <section id="quote" class="py-20 bg-gm-charcoal border-b border-gm-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gm-slate">Start Your Project</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Request a Project Quote</h2>
+                <p class="text-neutral-400 mt-3 text-base">
+                    Tell us about your project below. Your request is logged automatically and ready for instant email or text follow-up.
+                </p>
+            </div>
+
+            <div class="bg-gm-card border border-gm-border rounded-2xl p-6 sm:p-10 shadow-2xl">
+                <form id="gmQuoteForm" class="space-y-6">
+                    <!-- Step 1: Contact Information -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gm-slate mb-4 pb-2 border-b border-gm-border">
+                            1. Contact Information
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="clientName" class="block text-sm font-medium text-neutral-300 mb-1.5">Full Name *</label>
+                                <input type="text" id="clientName" name="clientName" required placeholder="John Smith"
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="clientPhone" class="block text-sm font-medium text-neutral-300 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" required placeholder="(973) 555-0199"
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="clientEmail" class="block text-sm font-medium text-neutral-300 mb-1.5">Email Address *</label>
+                                <input type="email" id="clientEmail" name="clientEmail" required placeholder="you@example.com"
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="jobLocation" class="block text-sm font-medium text-neutral-300 mb-1.5">Project Town / Zip Code *</label>
+                                <input type="text" id="jobLocation" name="jobLocation" required placeholder="Stillwater, NJ 07875"
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Project Scope -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gm-slate mb-4 pb-2 border-b border-gm-border">
+                            2. Project Scope
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
+                            <div>
+                                <label for="serviceType" class="block text-sm font-medium text-neutral-300 mb-1.5">Service Needed *</label>
+                                <select id="serviceType" name="serviceType" required
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white outline-none transition-all">
+                                    <option value="Custom Interior & Exterior Design">Custom Interior &amp; Exterior Design</option>
+                                    <option value="General Renovations & Home Rehab">General Renovations &amp; Home Rehab</option>
+                                    <option value="Landscape, Patios & Decks">Landscape, Patios &amp; Decks</option>
+                                    <option value="Trimwork & Cabinetry">Trimwork &amp; Cabinetry</option>
+                                    <option value="Multiple Services / Full Project">Multiple Services / Full Project</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="timeline" class="block text-sm font-medium text-neutral-300 mb-1.5">Target Timeline</label>
+                                <select id="timeline" name="timeline"
+                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white outline-none transition-all">
+                                    <option value="As soon as possible">As soon as possible</option>
+                                    <option value="Within 1–3 months">Within 1–3 months</option>
+                                    <option value="3–6 months">3–6 months</option>
+                                    <option value="Just planning / budgeting">Just planning / budgeting</option>
+                                </select>
+                            </div>
                             <div>
                                 <label for="budgetRange" class="block text-sm font-medium text-neutral-300 mb-1.5">Estimated Budget</label>
                                 <select id="budgetRange" name="budgetRange"
@@ -459,7 +526,7 @@
                 <span class="text-xs text-neutral-500 hidden md:inline">&bull; Working Since 1996 &bull; Build With Us</span>
             </div>
             <p class="text-xs text-neutral-500">
-                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.7</span>
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.8</span>
             </p>
         </div>
     </footer>
@@ -473,54 +540,73 @@
         };
 
         /**
-         * PROJECT GALLERY PHOTOS
-         * How to add your iPhone photos:
-         * 1. Upload your geotagged photos into a folder named "images" in your GitHub repo
-         *    (e.g., images/job1.jpg, images/job2.jpg) — NOTE: Convert iPhone .HEIC photos to .JPG!
-         * 2. Update the src, title, location, and category below for each photo.
+         * PROJECT GALLERY PHOTOS (8 Stillwater, NJ Showcase Slots)
+         * Update the filenames (src), titles, descriptions, and categories below to match your 8 uploaded photos!
          */
         const GM_GALLERY_PHOTOS = [
             {
                 src: "images/project-1.jpg",
-                title: "Custom Kitchen Remodel & Cabinetry",
-                location: "Sussex County, NJ",
-                category: "Trim & Cabinetry",
-                fallbackSvg: "Kitchen & Custom Cabinetry"
+                title: "Full Wall Structural Framing & Construction",
+                description: "Complete structural wall framing, header reinforcement, and full wall assembly built to code.",
+                location: "Stillwater, NJ",
+                category: "Renovations",
+                fallbackSvg: "Stillwater Full Wall Construction"
             },
             {
                 src: "images/project-2.jpg",
-                title: "Composite Deck & Outdoor Living Space",
-                location: "Wantage, NJ",
-                category: "Patios & Decks",
-                fallbackSvg: "Composite Deck Build"
+                title: "Exterior Wall Sheathing & Weather Barrier",
+                description: "Structural exterior sheathing panels and taped weather-resistant barrier for moisture protection.",
+                location: "Stillwater, NJ",
+                category: "Renovations",
+                fallbackSvg: "Stillwater Wall Sheathing"
             },
             {
                 src: "images/project-3.jpg",
-                title: "Full Interior Home Renovation",
-                location: "Vernon, NJ",
+                title: "High-R-Value Full Wall Insulation",
+                description: "Complete cavity and continuous thermal insulation upgrade for year-round energy efficiency.",
+                location: "Stillwater, NJ",
                 category: "Renovations",
-                fallbackSvg: "Full Home Rehab"
+                fallbackSvg: "Stillwater Wall Insulation"
             },
             {
                 src: "images/project-4.jpg",
-                title: "Paver Patio & Backyard Hardscape",
-                location: "Sparta, NJ",
-                category: "Patios & Decks",
-                fallbackSvg: "Paver Patio & Walkways"
+                title: "Energy-Efficient Replacement Windows",
+                description: "Precision-fitted replacement windows with waterproof sill flashing, air sealing, and exterior trim.",
+                location: "Stillwater, NJ",
+                category: "Renovations",
+                fallbackSvg: "Stillwater Replacement Windows"
             },
             {
                 src: "images/project-5.jpg",
-                title: "Wainscoting, Crown Molding & Trim",
-                location: "Newton, NJ",
-                category: "Trim & Cabinetry",
-                fallbackSvg: "Finish Trimwork"
+                title: "Exterior Siding & Custom Trim Wrap",
+                description: "Weather-tight exterior siding installation with custom trim wrap and crisp architectural detailing.",
+                location: "Stillwater, NJ",
+                category: "Renovations",
+                fallbackSvg: "Stillwater Exterior Siding"
             },
             {
                 src: "images/project-6.jpg",
-                title: "Exterior Siding & Facade Upgrade",
-                location: "Northern NJ",
+                title: "Complete Exterior Wall Envelope Rebuild",
+                description: "Full tear-off and rebuild combining new framing, sheathing, insulation, windows, and siding.",
+                location: "Stillwater, NJ",
                 category: "Renovations",
-                fallbackSvg: "Exterior Design & Siding"
+                fallbackSvg: "Stillwater Exterior Envelope"
+            },
+            {
+                src: "images/project-7.jpg",
+                title: "Interior Window Casing & Finish Trimwork",
+                description: "Custom wood window casings, sills, and precision trim carpentry around new replacement windows.",
+                location: "Stillwater, NJ",
+                category: "Trim & Cabinetry",
+                fallbackSvg: "Stillwater Window Trimwork"
+            },
+            {
+                src: "images/project-8.jpg",
+                title: "Finished Siding & Window Curb Appeal Upgrade",
+                description: "Completed exterior transformation delivering lasting protection, insulation, and clean curb appeal.",
+                location: "Stillwater, NJ",
+                category: "Renovations",
+                fallbackSvg: "Stillwater Finished Exterior"
             }
         ];
 
@@ -573,9 +659,12 @@
                         </span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
-                        <h3 class="font-bold text-white text-base group-hover:text-gm-slate transition-colors">${photo.title}</h3>
-                        <p class="text-xs text-neutral-400 mt-2 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-gm-slate flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <div>
+                            <h3 class="font-bold text-white text-base group-hover:text-gm-slate transition-colors">${photo.title}</h3>
+                            <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">${photo.description || ""}</p>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-3 pt-2.5 border-t border-gm-border/60 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-gm-slate flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             <span>${photo.location}</span>
                         </p>
                     </div>
@@ -588,14 +677,19 @@
         function openLightbox(index) {
             currentPhotoIndex = index;
             const photo = filteredPhotos[currentPhotoIndex];
-            if (!photo) return;
             const placeholder = createPlaceholderDataUri(photo.fallbackSvg || photo.title);
-            lightboxImg.onerror = function () { this.onerror = null; this.src = placeholder; };
+            lightboxImg.onerror = function() {
+                this.onerror = null;
+                this.src = placeholder;
+            };
             lightboxImg.src = photo.src;
-            lightboxImg.alt = photo.title;
+            lightboxImg.alt = `${photo.title} - ${photo.location}`;
             lightboxBadge.textContent = photo.category;
             lightboxTitle.textContent = photo.title;
-            lightboxLocation.innerHTML = `<svg class="w-4 h-4 text-gm-slate" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>${photo.location}</span>`;
+            lightboxLocation.innerHTML = `
+                <svg class="w-4 h-4 text-gm-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${photo.location}</span>
+            `;
             lightbox.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -605,41 +699,44 @@
             document.body.style.overflow = '';
         }
 
+        function stepLightbox(delta) {
+            if (!filteredPhotos.length) return;
+            currentPhotoIndex = (currentPhotoIndex + delta + filteredPhotos.length) % filteredPhotos.length;
+            openLightbox(currentPhotoIndex);
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-gm-slate', 'text-white');
+                    b.classList.add('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
+                });
+                btn.classList.add('active', 'bg-gm-slate', 'text-white');
+                btn.classList.remove('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
+                renderGallery(btn.dataset.filter);
+            });
+        });
+
         document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
-        document.getElementById('prevPhotoBtn').addEventListener('click', () => {
-            currentPhotoIndex = (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
-            openLightbox(currentPhotoIndex);
-        });
-        document.getElementById('nextPhotoBtn').addEventListener('click', () => {
-            currentPhotoIndex = (currentPhotoIndex + 1) % filteredPhotos.length;
-            openLightbox(currentPhotoIndex);
-        });
+        document.getElementById('prevPhotoBtn').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('nextPhotoBtn').addEventListener('click', () => stepLightbox(1));
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
         document.addEventListener('keydown', (e) => {
             if (lightbox.classList.contains('hidden')) return;
             if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') document.getElementById('prevPhotoBtn').click();
-            if (e.key === 'ArrowRight') document.getElementById('nextPhotoBtn').click();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
         });
 
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => {
-                    b.classList.remove('bg-gm-slate', 'text-white');
-                    b.classList.add('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
-                });
-                btn.classList.remove('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
-                btn.classList.add('bg-gm-slate', 'text-white');
-                renderGallery(btn.dataset.filter);
-            });
-        });
-
+        // Initial gallery render
         renderGallery('all');
 
+        // Set current footer year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
+        // Quote Form Handling (Mobile-Scroll-Safe)
         const quoteForm = document.getElementById('gmQuoteForm');
         const formSuccessBox = document.getElementById('formSuccessBox');
         const statusDescription = document.getElementById('statusDescription');
@@ -650,114 +747,92 @@
         const submitBtn = document.getElementById('submitBtn');
 
         let latestFormattedSummary = "";
-        let latestSmsSummary = "";
 
         quoteForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            e.stopPropagation();
 
-            // Blur active input so mobile keyboard closes cleanly without jumping to top
-            if (document.activeElement) {
-                document.activeElement.blur();
-            }
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const location = document.getElementById('jobLocation').value.trim();
+            const service = document.getElementById('serviceType').value;
+            const timeline = document.getElementById('timeline').value;
+            const budget = document.getElementById('budgetRange').value;
+            const details = document.getElementById('jobDetails').value.trim();
+            const timestamp = new Date().toLocaleString();
 
-            const formData = {
-                timestamp: new Date().toLocaleString(),
-                name: document.getElementById('clientName').value.trim(),
-                phone: document.getElementById('clientPhone').value.trim(),
-                email: document.getElementById('clientEmail').value.trim(),
-                location: document.getElementById('jobLocation').value.trim(),
-                service: document.getElementById('serviceType').value,
-                timeline: document.getElementById('timeline').value,
-                budget: document.getElementById('budgetRange').value,
-                details: document.getElementById('jobDetails').value.trim()
-            };
+            const payload = { timestamp, name, phone, email, location, service, timeline, budget, details };
 
             latestFormattedSummary =
-`NEW QUOTE REQUEST - G&M CONTRACTING LLC
-----------------------------------------
-Client: ${formData.name}
-Phone: ${formData.phone}
-Email: ${formData.email}
-Job Location: ${formData.location}
+                `NEW QUOTE REQUEST - GM CONTRACTING LLC\n` +
+                `----------------------------------------\n` +
+                `Client: ${name}\n` +
+                `Phone: ${phone}\n` +
+                `Email: ${email}\n` +
+                `Location: ${location}\n` +
+                `Service: ${service.replace(/&/g, 'and')}\n` +
+                `Timeline: ${timeline}\n` +
+                `Est. Budget: ${budget}\n\n` +
+                `Project Details:\n${details.replace(/&/g, 'and')}`;
 
-Service Needed: ${formData.service}
-Target Start: ${formData.timeline}
-Est. Budget: ${formData.budget}
+            const smsCompactSummary =
+                `GM Quote: ${name} (${phone}) | ${location} | ${service.replace(/&/g, 'and')} (${budget}) - ${details.replace(/&/g, 'and')}`;
 
-Project Details:
-${formData.details}`;
+            const subject = encodeURIComponent(`New Quote Request: ${service.replace(/&/g, 'and')} - ${name}`);
+            const bodyEncoded = encodeURIComponent(latestFormattedSummary);
+            sendEmailLink.href = `mailto:${GM_CONFIG.businessEmail}?subject=${subject}&body=${bodyEncoded}`;
 
-            // Clean SMS summary (no '&' or special dashes so mobile carriers never truncate it)
-            const cleanName = formData.name.replace(/&/g, 'and');
-            const cleanService = formData.service.replace(/&/g, 'and');
-            const cleanDetails = formData.details.replace(/&/g, 'and');
-
-            latestSmsSummary =
-`GM Quote Request:
-Name: ${cleanName}
-Phone: ${formData.phone}
-Town: ${formData.location}
-Job: ${cleanService}
-Start: ${formData.timeline} | Budget: ${formData.budget}
-Notes: ${cleanDetails}`;
-
-            // Build mailto: and cross-platform sms: URIs
-            const emailSubject = encodeURIComponent(`GM Quote Request: ${cleanService} - ${cleanName}`);
-            const encodedBody = encodeURIComponent(latestFormattedSummary);
-            const encodedSmsBody = encodeURIComponent(latestSmsSummary);
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const smsSeparator = isIOS ? '&' : '?';
+            sendSmsLink.href = `sms:+${GM_CONFIG.businessPhone}${smsSeparator}body=${encodeURIComponent(smsCompactSummary)}`;
 
-            sendEmailLink.href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
-            sendSmsLink.href = isIOS
-                ? `sms:+${GM_CONFIG.businessPhone}&body=${encodedSmsBody}`
-                : `sms:+${GM_CONFIG.businessPhone}?body=${encodedSmsBody}`;
-
+            const originalBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Sending Request...</span>';
+            submitBtn.innerHTML = `<span>Sending Request...</span>`;
 
             if (GM_CONFIG.googleSheetWebhookUrl) {
                 try {
-                    const params = new URLSearchParams(formData);
-                    await fetch(`${GM_CONFIG.googleSheetWebhookUrl}?${params.toString()}`, {
-                        method: 'GET',
-                        mode: 'no-cors'
+                    const formBody = new URLSearchParams(payload).toString();
+                    await fetch(GM_CONFIG.googleSheetWebhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: formBody
                     });
-                    statusDescription.textContent = "Your quote request has been logged and sent to our team! You can also send a direct copy via Email or Text below:";
+                    statusDescription.textContent = "Your quote request has been logged and sent to G&M Contracting LLC. You can also send a direct copy via Email or Text below:";
                 } catch (err) {
-                    statusDescription.textContent = "Your project details are formatted below. Tap Email or Text to send them straight to G&M Contracting LLC:";
+                    statusDescription.textContent = "Your quote summary is ready below. Tap Email or Text to send it directly to G&M Contracting LLC:";
                 }
             }
 
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `
-                <span>Submit Quote Request</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            `;
-
-            // Show confirmation box and keep mobile viewport anchored right on it
+            submitBtn.innerHTML = originalBtnHtml;
             formSuccessBox.classList.remove('hidden');
-            setTimeout(() => {
+
+            // Smoothly keep confirmation box centered on mobile & desktop without jumping to top
+            requestAnimationFrame(() => {
                 formSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 50);
+            });
         });
 
-        copyQuoteBtn.addEventListener('click', async function () {
+        copyQuoteBtn.addEventListener('click', function () {
             if (!latestFormattedSummary) return;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = latestFormattedSummary;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.opacity = '0';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
             try {
-                await navigator.clipboard.writeText(latestFormattedSummary);
-                copyBtnText.textContent = "Copied!";
-                setTimeout(() => { copyBtnText.textContent = "Copy Summary"; }, 2500);
-            } catch (err) {
-                const tempTextarea = document.createElement('textarea');
-                tempTextarea.value = latestFormattedSummary;
-                document.body.appendChild(tempTextarea);
-                tempTextarea.select();
                 document.execCommand('copy');
-                document.body.removeChild(tempTextarea);
                 copyBtnText.textContent = "Copied!";
-                setTimeout(() => { copyBtnText.textContent = "Copy Summary"; }, 2500);
+                setTimeout(() => {
+                    copyBtnText.textContent = "Copy Summary";
+                }, 2500);
+            } catch (err) {
+                copyBtnText.textContent = "Select & Copy";
             }
+            document.body.removeChild(tempTextArea);
         });
     </script>
 </body>
