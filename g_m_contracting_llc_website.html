@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&M Contracting LLC | Working Since 1996 | Build With Us</title>
+    <meta name="description" content="G&M Contracting LLC - Custom Interior & Exterior Design, General Renovations & Home Rehab, Landscape, Patios & Decks, Trimwork & Cabinetry. Working Since 1996.">
+    
+    <!-- Tailwind CSS CDN for rapid, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter for clean architectural typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Configuration matching your exact brand colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',      /* Deep architectural black background */
+                            dark: '#141414',       /* Elevated card surface */
+                            border: '#262626',     /* Subtle structural hairline */
+                            steel: '#4F7B8F',      /* Muted slate-blue foundation accent from your logo */
+                            steelHover: '#5E8FA6', /* Lighter hover state for slate-blue */
+                            offwhite: '#F5F5F4',   /* Warm crisp white from your logo */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom architectural grid & blueprint background overlay */
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F4;
+        }
+
+        .blueprint-bg {
+            background-image: 
+                radial-gradient(circle at 50% 35%, rgba(79, 123, 143, 0.12) 0%, rgba(10, 10, 10, 0.96) 70%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4F7B8F;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-steel selection:text-white">
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-brand-black/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Compact Brand Logo Mark -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-11 h-9 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="G&M Contracting Logo">
+                    <!-- White Roofline & Chimney -->
+                    <path d="M12 88 L68 32 L106 68 L106 42 L130 42 L130 68 L168 68" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <!-- Vertical Left Wall -->
+                    <path d="M30 70 L30 118" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square"/>
+                    <!-- Slate Blue Foundation Curve -->
+                    <path d="M30 114 C30 132 42 138 60 138 L164 138" stroke="#4F7B8F" stroke-width="11" stroke-linecap="round"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-lg tracking-tight text-brand-offwhite leading-none">G&amp;M CONTRACTING</span>
+                    <span class="text-[10px] font-semibold tracking-[0.22em] text-brand-steel uppercase mt-1">LLC &bull; Est. 1996</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#location" class="hover:text-white transition-colors">Service Area &amp; Map</a>
+                <a href="#quote" class="hover:text-white transition-colors">Request a Quote</a>
+            </nav>
+
+            <!-- Primary CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="#quote" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-steel hover:bg-brand-steelHover rounded-lg transition-all shadow-lg shadow-brand-steel/20">
+                    Get Free Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION (Modeled directly after your mockup)
+         ===================================================================== -->
+    <section class="relative blueprint-bg overflow-hidden border-b border-brand-border">
+        <!-- Subtle Isometric Wireframe House Watermark in Background -->
+        <svg class="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="#F5F5F4" stroke-width="2">
+                <polygon points="400,70 630,195 630,435 400,555 170,435 170,195"/>
+                <polyline points="170,195 400,320 630,195"/>
+                <line x1="400" y1="320" x2="400" y2="555"/>
+                <polyline points="285,132 515,257 515,495"/>
+                <polyline points="515,132 285,257 285,495"/>
+                <rect x="225" y="275" width="45" height="65" transform="skewY(28)"/>
+                <rect x="465" y="485" width="50" height="75" transform="skewY(-28)"/>
+                <!-- Scaffolding lines -->
+                <line x1="145" y1="165" x2="145" y2="460"/>
+                <line x1="655" y1="165" x2="655" y2="460"/>
+                <line x1="145" y1="260" x2="400" y2="395"/>
+                <line x1="655" y1="260" x2="400" y2="395"/>
+            </g>
+        </svg>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28 text-center">
+            
+            <!-- Recreated Vector Brand Lockup from your image -->
+            <div class="inline-flex flex-col items-center mb-10 sm:mb-12">
+                <div class="relative flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-6 py-4">
+                    <!-- Roof + Foundation SVG -->
+                    <svg class="w-44 sm:w-56 h-auto" viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- White Roofline & Chimney -->
+                        <path d="M12 88 L76 24 L118 64 L118 36 L144 36 L144 64 L188 64" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+                        <!-- Vertical Left Wall -->
+                        <path d="M32 68 L32 116" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square"/>
+                        <!-- Slate Blue Foundation Base -->
+                        <path d="M32 112 C32 132 45 138 64 138 L184 138" stroke="#4F7B8F" stroke-width="11" stroke-linecap="round"/>
+                        
+                        <!-- Embedded Lockup Text matching your graphic -->
+                        <text x="135" y="92" fill="#F5F5F4" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" text-anchor="middle" letter-spacing="1">G&amp;M</text>
+                        <text x="135" y="121" fill="#F5F5F4" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21" text-anchor="middle" letter-spacing="1.5">CONTRACTING</text>
+                    </svg>
+
+                    <!-- Taglines aligned to right just like your logo -->
+                    <div class="flex flex-col justify-between sm:h-28 text-center sm:text-left">
+                        <span class="text-xs sm:text-sm font-bold tracking-[0.22em] text-neutral-300 uppercase">
+                            Working Since 1996
+                        </span>
+                        <span class="hidden sm:block text-xs text-brand-steel font-semibold tracking-widest uppercase">
+                            gmcontractors.build
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold tracking-[0.26em] text-brand-offwhite uppercase mt-2 sm:mt-0">
+                            Build With Us
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Pillars Stack (Exact wording from your mockup) -->
+            <div class="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl md:text-[2.65rem] text-brand-offwhite tracking-tight leading-tight">
+                    Custom Interior &amp; Exterior Design
+                </h1>
+                <p class="font-display font-extrabold text-2xl sm:text-4xl md:text-[2.65rem] text-brand-offwhite tracking-tight leading-tight">
+                    General Renovations &amp; Home Rehab
+                </p>
+                <p class="font-display font-extrabold text-2xl sm:text-4xl md:text-[2.65rem] text-neutral-200 tracking-tight leading-tight">
+                    Landscape, Patios &amp; Decks
+                </p>
+                <p class="font-display font-extrabold text-2xl sm:text-4xl md:text-[2.65rem] text-neutral-300 tracking-tight leading-tight">
+                    Trimwork &amp; Cabinetry
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#quote" class="w-full sm:w-auto px-8 py-4 text-base font-bold text-white bg-brand-steel hover:bg-brand-steelHover rounded-xl transition-all shadow-xl shadow-brand-steel/25 flex items-center justify-center gap-2">
+                    <span>Request a Project Quote</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="#location" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-brand-offwhite bg-brand-dark hover:bg-neutral-800 border border-brand-border rounded-xl transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-brand-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Find Us on Google Maps</span>
+                </a>
+            </div>
+
+            <!-- Direct Contact Bar (Phone & Email placeholders from bottom of your mockup) -->
+            <div class="mt-14 pt-8 border-t border-brand-border/80 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-3xl mx-auto text-base sm:text-lg font-medium text-neutral-300">
+                <!-- UPDATE YOUR PHONE NUMBER HERE -->
+                <a href="tel:+19735550196" class="flex items-center gap-2.5 hover:text-white transition-colors">
+                    <span class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border flex items-center justify-center text-brand-steel">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </span>
+                    <span>(973) 555-0196</span>
+                </a>
+
+                <!-- UPDATE YOUR EMAIL ADDRESS HERE -->
+                <a href="mailto:mattmedia91@gmail.com" class="flex items-center gap-2.5 hover:text-white transition-colors">
+                    <span class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border flex items-center justify-center text-brand-steel">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span>mattmedia91@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICES BREAKDOWN GRID
+         ===================================================================== -->
+    <section id="services" class="py-20 bg-brand-black border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.2em] text-brand-steel uppercase">Craftsmanship Since 1996</span>
+                <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-brand-offwhite">What We Build</h2>
+                <p class="mt-3 text-neutral-400 text-sm sm:text-base">
+                    Decades of hands-on residential and commercial experience. Select a category below to pre-fill your quote request.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="group bg-brand-dark border border-brand-border hover:border-brand-steel/60 rounded-2xl p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-steel/15 border border-brand-steel/30 flex items-center justify-center text-brand-steel mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-offwhite">Custom Interior &amp; Exterior Design</h3>
+                        <p class="mt-2.5 text-neutral-400 text-sm leading-relaxed">
+                            Structural layout planning, siding, roofing tie-ins, window &amp; door upgrades, and complete aesthetic transformations tailored to your property.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Custom Interior & Exterior Design')" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-steel group-hover:text-brand-steelHover">
+                        <span>Quote this service</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-brand-dark border border-brand-border hover:border-brand-steel/60 rounded-2xl p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-steel/15 border border-brand-steel/30 flex items-center justify-center text-brand-steel mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-offwhite">General Renovations &amp; Home Rehab</h3>
+                        <p class="mt-2.5 text-neutral-400 text-sm leading-relaxed">
+                            Full-gut remodels, kitchens, bathrooms, basements, framing, and structural rehabilitation built to code and built to last.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('General Renovations & Home Rehab')" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-steel group-hover:text-brand-steelHover">
+                        <span>Quote this service</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-brand-dark border border-brand-border hover:border-brand-steel/60 rounded-2xl p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-steel/15 border border-brand-steel/30 flex items-center justify-center text-brand-steel mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-offwhite">Landscape, Patios &amp; Decks</h3>
+                        <p class="mt-2.5 text-neutral-400 text-sm leading-relaxed">
+                            Custom composite and hardwood decks, paver patios, retaining walls, grading, and outdoor living spaces engineered for all seasons.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Landscape, Patios & Decks')" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-steel group-hover:text-brand-steelHover">
+                        <span>Quote this service</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-brand-dark border border-brand-border hover:border-brand-steel/60 rounded-2xl p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-steel/15 border border-brand-steel/30 flex items-center justify-center text-brand-steel mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-offwhite">Trimwork &amp; Cabinetry</h3>
+                        <p class="mt-2.5 text-neutral-400 text-sm leading-relaxed">
+                            Precision finish carpentry, crown molding, wainscoting, custom built-ins, and kitchen/bath cabinet installation with clean lines.
+                        </p>
+                    </div>
+                    <button type="button" onclick="selectServiceAndScroll('Trimwork & Cabinetry')" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-steel group-hover:text-brand-steelHover">
+                        <span>Quote this service</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         QUOTE INTAKE & GOOGLE MAPS SECTION
+         ===================================================================== -->
+    <section id="quote" class="py-20 bg-brand-black">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- LEFT COLUMN (7 cols): PROJECT QUOTE INTAKE FORM -->
+                <div class="lg:col-span-7 bg-brand-dark border border-brand-border rounded-2xl p-6 sm:p-9 shadow-2xl">
+                    <div class="mb-7">
+                        <span class="text-xs font-bold tracking-[0.2em] text-brand-steel uppercase">Free Project Estimate</span>
+                        <h2 class="mt-1.5 font-display font-extrabold text-2xl sm:text-3xl text-brand-offwhite">Request a Quote</h2>
+                        <p class="mt-2 text-sm text-neutral-400">
+                            Tell us about your project and job site. Your inquiry goes directly to our estimating team.
+                        </p>
+                    </div>
+
+                    <!-- Quote Intake Form -->
+                    <form id="quoteForm" class="space-y-5">
+                        <!-- Client Info Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Full Name *</label>
+                                <input type="text" id="clientName" name="clientName" required placeholder="John Doe"
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite placeholder-neutral-600 focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" required placeholder="(973) 555-0100"
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite placeholder-neutral-600 focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="clientEmail" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Email Address *</label>
+                                <input type="email" id="clientEmail" name="clientEmail" required placeholder="you@example.com"
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite placeholder-neutral-600 focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label for="jobLocation" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Job Site Town / Zip *</label>
+                                <input type="text" id="jobLocation" name="jobLocation" required placeholder="e.g. Wantage, NJ 07461"
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite placeholder-neutral-600 focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Job Information Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="serviceType" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Project Category *</label>
+                                <select id="serviceType" name="serviceType" required
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                                    <option value="Custom Interior & Exterior Design">Custom Interior &amp; Exterior Design</option>
+                                    <option value="General Renovations & Home Rehab">General Renovations &amp; Home Rehab</option>
+                                    <option value="Landscape, Patios & Decks">Landscape, Patios &amp; Decks</option>
+                                    <option value="Trimwork & Cabinetry">Trimwork &amp; Cabinetry</option>
+                                    <option value="Multiple / Full Property Project">Multiple / Full Property Project</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="timeline" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Target Timeline</label>
+                                <select id="timeline" name="timeline"
+                                    class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                                    <option value="As soon as possible">As soon as possible</option>
+                                    <option value="Within 1-3 months">Within 1–3 months</option>
+                                    <option value="3-6 months">3–6 months</option>
+                                    <option value="Planning / Budgeting phase">Planning / Budgeting phase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="estimatedBudget" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Estimated Budget Range (Optional)</label>
+                            <select id="estimatedBudget" name="estimatedBudget"
+                                class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite focus:outline-none focus:border-brand-steel transition-colors text-sm">
+                                <option value="Not sure yet / Need estimate">Not sure yet / Need estimate</option>
+                                <option value="Under $5,000">Under $5,000</option>
+                                <option value="$5,000 - $15,000">$5,000 – $15,000</option>
+                                <option value="$15,000 - $50,000">$15,000 – $50,000</option>
+                                <option value="$50,000+">$50,000+</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="projectDetails" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Job Details &amp; Scope *</label>
+                            <textarea id="projectDetails" name="projectDetails" rows="4" required
+                                placeholder="Describe dimensions, materials, current condition, or any specific ideas you have..."
+                                class="w-full px-4 py-3 bg-brand-black border border-brand-border rounded-xl text-brand-offwhite placeholder-neutral-600 focus:outline-none focus:border-brand-steel transition-colors text-sm"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn"
+                            class="w-full py-4 px-6 bg-brand-steel hover:bg-brand-steelHover text-white font-bold rounded-xl transition-all shadow-lg shadow-brand-steel/20 flex items-center justify-center gap-2 text-base">
+                            <span>Submit Quote Request</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation / Fallback Message Box (Hidden until submitted) -->
+                    <div id="formSuccessBox" class="hidden mt-6 p-5 rounded-xl bg-brand-steel/15 border border-brand-steel/40 text-brand-offwhite">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-brand-steel flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <div class="space-y-2 text-sm">
+                                <p class="font-bold text-base text-white">Quote Request Prepared!</p>
+                                <p id="statusDescription" class="text-neutral-300">
+                                    Thank you for reaching out to G&amp;M Contracting LLC. We will review your project specs and follow up shortly.
+                                </p>
+                                <!-- Quick-Action Direct Email / Text Fallback Buttons so leads NEVER get lost -->
+                                <div class="pt-2 flex flex-wrap gap-2">
+                                    <a id="directEmailLink" href="#" class="px-3.5 py-2 rounded-lg bg-brand-steel text-white font-semibold text-xs hover:bg-brand-steelHover transition-colors">
+                                        Send via Email App
+                                    </a>
+                                    <a id="directSmsLink" href="#" class="px-3.5 py-2 rounded-lg bg-brand-black border border-brand-border text-neutral-200 font-semibold text-xs hover:border-brand-steel transition-colors">
+                                        Send via Text (SMS)
+                                    </a>
+                                    <button type="button" onclick="resetQuoteForm()" class="px-3.5 py-2 text-xs text-neutral-400 hover:text-white underline">
+                                        Submit another
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (5 cols): GOOGLE MAPS EMBED + BUSINESS PROFILE + SQUARE PAYMENTS -->
+                <div id="location" class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Google Maps Embed Card -->
+                    <div class="bg-brand-dark border border-brand-border rounded-2xl overflow-hidden shadow-xl">
+                        <div class="p-6 border-b border-brand-border flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold tracking-[0.18em] text-brand-steel uppercase">Verified Local Business</span>
+                                <h3 class="mt-1 font-display font-bold text-xl text-brand-offwhite">Service Area &amp; Location</h3>
+                            </div>
+                            <!-- GM Contracting LLC Google Maps Share Link -->
+                            <a id="googleMapsProfileLink" href="https://maps.app.goo.gl/54pDZAnPRLa8vVE46" target="_blank" rel="noopener noreferrer"
+                                class="px-3.5 py-2 text-xs font-semibold bg-brand-black hover:bg-neutral-800 border border-brand-border rounded-lg text-brand-offwhite transition-colors flex items-center gap-1.5">
+                                <span>Google Page</span>
+                                <svg class="w-3.5 h-3.5 text-brand-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+
+                        <!-- =================================================================
+                             GOOGLE MAPS IFRAME EMBED (GM Contracting LLC)
+                             ================================================================= -->
+                        <div class="relative w-full h-72 bg-neutral-900">
+                            <iframe 
+                                id="googleMapsIframe"
+                                title="GM Contracting LLC Service Area Map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1563311.8135346451!2d-76.04367294581733!3d40.06775192547199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xae1a1401d2d5e449%3A0xc64fb95216c44048!2sGM%20Contracting%20LLC!5e0!3m2!1sen!2sus!4v1797206014804!5m2!1sen!2sus"
+                                class="w-full h-full border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="strict-origin-when-cross-origin">
+                            </iframe>
+                        </div>
+
+                        <div class="p-6 space-y-3 text-sm text-neutral-300">
+                            <div class="flex items-center justify-between py-1.5 border-b border-brand-border/60">
+                                <span class="text-neutral-400">Experience</span>
+                                <span class="font-semibold text-brand-offwhite">Working Since 1996</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-brand-border/60">
+                                <span class="text-neutral-400">Estimates</span>
+                                <span class="font-semibold text-brand-steel">Free On-Site Consultations</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5">
+                                <span class="text-neutral-400">Licensing &amp; Insurance</span>
+                                <span class="font-semibold text-brand-offwhite">Licensed &amp; Insured LLC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Square POS / Client Portal Ready Card -->
+                    <div class="bg-brand-dark border border-brand-border rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-black border border-brand-border flex items-center justify-center text-brand-offwhite">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-base text-brand-offwhite">Easy Deposits &amp; Invoicing</h4>
+                                <p class="text-xs text-neutral-400">Powered by Square</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-neutral-400 leading-relaxed mb-4">
+                            Once your estimate is approved, we accept secure digital deposits and progress payments via Square.
+                        </p>
+                        <!-- Once you set up your Square link, replace href="#quote" with your Square payment/booking URL -->
+                        <a href="#quote" class="block w-full py-2.5 px-4 text-center text-xs font-semibold text-brand-offwhite bg-brand-black hover:bg-neutral-800 border border-brand-border rounded-lg transition-colors">
+                            Request Estimate First &rarr;
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-brand-black border-t border-brand-border py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <svg class="w-9 h-7" viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 88 L68 32 L106 68 L106 42 L130 42 L130 68 L168 68" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M30 70 L30 118" stroke="#F5F5F4" stroke-width="11" stroke-linecap="square"/>
+                    <path d="M30 114 C30 132 42 138 60 138 L164 138" stroke="#4F7B8F" stroke-width="11" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <p class="font-display font-bold text-sm text-brand-offwhite">G&amp;M CONTRACTING LLC</p>
+                    <p class="text-xs text-neutral-500">Working Since 1996 &bull; Build With Us &bull; gmcontractors.build</p>
+                </div>
+            </div>
+            <p class="text-xs text-neutral-500">
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         CONFIGURATION & FORM HANDLING SCRIPT
+         ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * EASY CONFIGURATION FOR G&M CONTRACTING LLC
+         * Update these 4 variables with your real details anytime!
+         * ===================================================================
+         */
+        const GM_CONFIG = {
+            // 1. Your business phone number (for SMS text leads & click-to-call)
+            businessPhone: "19735550196",
+            
+            // 2. Your business email address (for direct email leads)
+            businessEmail: "mattmedia91@gmail.com",
+            
+            // 3. Google Apps Script Web App URL tied to Sheet ID: 16kBEK_YBS2qLL3m-6ULSY3KDvcJB0JjXOL6bDdxZnjY
+            googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbwE340qRtiSs8sTrR-r42xWynWfgvQZxLT22kihDCe-64jQ7bGFNNW01dQAC7mOxiSYyw/exec",
+
+            // 4. GM Contracting LLC Google Maps Share URL & Embed URL
+            googleMapsShareUrl: "https://maps.app.goo.gl/54pDZAnPRLa8vVE46",
+            googleMapsEmbedSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1563311.8135346451!2d-76.04367294581733!3d40.06775192547199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xae1a1401d2d5e449%3A0xc64fb95216c44048!2sGM%20Contracting%20LLC!5e0!3m2!1sen!2sus!4v1797206014804!5m2!1sen!2sus" 
+        };
+
+        // Set dynamic footer year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Apply custom Maps links if configured above
+        if (GM_CONFIG.googleMapsShareUrl) {
+            document.getElementById('googleMapsProfileLink').href = GM_CONFIG.googleMapsShareUrl;
+        }
+        if (GM_CONFIG.googleMapsEmbedSrc) {
+            document.getElementById('googleMapsIframe').src = GM_CONFIG.googleMapsEmbedSrc;
+        }
+
+        // Helper: Clicking a service card pre-selects that service in the quote form
+        function selectServiceAndScroll(serviceName) {
+            const selectEl = document.getElementById('serviceType');
+            selectEl.value = serviceName;
+            document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('clientName').focus();
+            }, 600);
+        }
+
+        // Handle Quote Form Submission
+        const quoteForm = document.getElementById('quoteForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formSuccessBox = document.getElementById('formSuccessBox');
+        const statusDescription = document.getElementById('statusDescription');
+
+        quoteForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Gather form data
+            const formData = {
+                timestamp: new Date().toLocaleString(),
+                name: document.getElementById('clientName').value.trim(),
+                phone: document.getElementById('clientPhone').value.trim(),
+                email: document.getElementById('clientEmail').value.trim(),
+                location: document.getElementById('jobLocation').value.trim(),
+                service: document.getElementById('serviceType').value,
+                timeline: document.getElementById('timeline').value,
+                budget: document.getElementById('estimatedBudget').value,
+                details: document.getElementById('projectDetails').value.trim()
+            };
+
+            // Format clean message body for Email and SMS
+            const summaryText = 
+`NEW QUOTE REQUEST - G&M CONTRACTING
+Client: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+Job Location: ${formData.location}
+Service: ${formData.service}
+Timeline: ${formData.timeline}
+Budget: ${formData.budget}
+
+Project Details:
+${formData.details}`;
+
+            // Build mailto: and sms: links
+            const emailSubject = encodeURIComponent(`Quote Request: ${formData.service} - ${formData.name}`);
+            const encodedBody = encodeURIComponent(summaryText);
+            
+            document.getElementById('directEmailLink').href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
+            document.getElementById('directSmsLink').href = `sms:+${GM_CONFIG.businessPhone}?&body=${encodedBody}`;
+
+            // Disable button while processing
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Sending Request...</span>';
+
+            // If Google Sheet Webhook URL is set, POST data directly to Google Sheets
+            if (GM_CONFIG.googleSheetWebhookUrl) {
+                try {
+                    await fetch(GM_CONFIG.googleSheetWebhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                    statusDescription.textContent = "Your project info has been logged directly into our estimating sheet. You can also send a copy via Email or Text below.";
+                } catch (err) {
+                    console.error("Sheet webhook error:", err);
+                    statusDescription.textContent = "Click 'Send via Email App' or 'Send via Text (SMS)' below to send your quote details directly to our phone/inbox.";
+                }
+            } else {
+                // Default behavior before Google Sheet URL is pasted: trigger Email app & show confirmation box
+                statusDescription.textContent = "Click 'Send via Email App' or 'Send via Text (SMS)' below to deliver your project details straight to G&M Contracting.";
+                window.location.href = `mailto:${GM_CONFIG.businessEmail}?subject=${emailSubject}&body=${encodedBody}`;
+            }
+
+            // Show success & quick-action buttons
+            formSuccessBox.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Submit Quote Request</span>';
+        });
+
+        function resetQuoteForm() {
+            quoteForm.reset();
+            formSuccessBox.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
