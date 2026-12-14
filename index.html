@@ -85,6 +85,7 @@
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
                 <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#gallery" class="hover:text-white transition-colors">Our Work</a>
                 <a href="#about" class="hover:text-white transition-colors">About Us</a>
                 <a href="#location" class="hover:text-white transition-colors">Service Area</a>
                 <a href="#quote" class="bg-gm-slate hover:bg-gm-slateHover text-white font-semibold px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-gm-slate/20">
@@ -93,7 +94,10 @@
             </nav>
 
             <!-- Mobile CTA Button -->
-            <div class="flex md:hidden">
+            <div class="flex items-center gap-3 md:hidden">
+                <a href="#gallery" class="text-neutral-300 hover:text-white text-sm font-medium px-2 py-2">
+                    Photos
+                </a>
                 <a href="#quote" class="bg-gm-slate hover:bg-gm-slateHover text-white text-sm font-semibold px-4 py-2 rounded-lg transition-all">
                     Free Quote
                 </a>
@@ -246,76 +250,76 @@
         </div>
     </section>
 
-    <!-- Quote Intake Embed Section -->
-    <section id="quote" class="py-20 bg-gm-black border-b border-gm-border">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gm-slate">Start Your Project</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Request a Project Quote</h2>
-                <p class="text-neutral-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
-                    Tell us about your property and what you're looking to build or renovate. Your project intake goes directly to our estimating team.
-                </p>
+    <!-- Project Gallery / Showcase Section -->
+    <section id="gallery" class="py-20 bg-gm-black border-b border-gm-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-gm-slate">Recent Builds &amp; Renovations</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Project Showcase</h2>
+                    <p class="text-neutral-400 mt-2 max-w-xl text-sm sm:text-base">
+                        Real jobs completed across Northern New Jersey &amp; surrounding communities. Tap any photo to enlarge.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="galleryFilters" class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" class="filter-btn active bg-gm-slate text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all cursor-pointer">
+                        All Projects
+                    </button>
+                    <button type="button" data-filter="Renovations" class="filter-btn bg-gm-card hover:bg-neutral-800 border border-gm-border text-neutral-300 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all cursor-pointer">
+                        Renovations
+                    </button>
+                    <button type="button" data-filter="Patios & Decks" class="filter-btn bg-gm-card hover:bg-neutral-800 border border-gm-border text-neutral-300 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all cursor-pointer">
+                        Patios &amp; Decks
+                    </button>
+                    <button type="button" data-filter="Trim & Cabinetry" class="filter-btn bg-gm-card hover:bg-neutral-800 border border-gm-border text-neutral-300 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all cursor-pointer">
+                        Trim &amp; Cabinetry
+                    </button>
+                </div>
             </div>
 
-            <!-- Interactive Quote Intake Card -->
-            <div class="bg-gm-card border border-gm-border rounded-2xl p-6 sm:p-10 shadow-2xl">
-                <form id="gmQuoteForm" action="javascript:void(0);" class="space-y-6">
-                    <!-- Client Information Group -->
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-gm-slate border-b border-gm-border pb-2 mb-4">
-                            1. Client Information
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="clientName" class="block text-sm font-medium text-neutral-300 mb-1.5">Full Name *</label>
-                                <input type="text" id="clientName" name="clientName" required placeholder="John Smith"
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
-                            </div>
-                            <div>
-                                <label for="clientPhone" class="block text-sm font-medium text-neutral-300 mb-1.5">Phone Number *</label>
-                                <input type="tel" id="clientPhone" name="clientPhone" required placeholder="(555) 234-5678"
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
-                            </div>
-                            <div>
-                                <label for="clientEmail" class="block text-sm font-medium text-neutral-300 mb-1.5">Email Address *</label>
-                                <input type="email" id="clientEmail" name="clientEmail" required placeholder="john@example.com"
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
-                            </div>
-                            <div>
-                                <label for="jobLocation" class="block text-sm font-medium text-neutral-300 mb-1.5">Job Site Town / Zip Code *</label>
-                                <input type="text" id="jobLocation" name="jobLocation" required placeholder="Town or Zip Code"
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white placeholder-neutral-600 outline-none transition-all">
-                            </div>
-                        </div>
-                    </div>
+            <!-- Dynamic Photo Grid -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected automatically from GM_GALLERY_PHOTOS below -->
+            </div>
 
-                    <!-- Job Information Group -->
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-gm-slate border-b border-gm-border pb-2 mb-4">
-                            2. Job Information
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                            <div>
-                                <label for="serviceType" class="block text-sm font-medium text-neutral-300 mb-1.5">Project Type *</label>
-                                <select id="serviceType" name="serviceType" required
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white outline-none transition-all">
-                                    <option value="Custom Interior & Exterior Design">Interior &amp; Exterior Design</option>
-                                    <option value="General Renovations & Home Rehab">General Renovations &amp; Rehab</option>
-                                    <option value="Landscape, Patios & Decks">Landscape, Patios &amp; Decks</option>
-                                    <option value="Trimwork & Cabinetry">Trimwork &amp; Cabinetry</option>
-                                    <option value="Multiple / Full Property Project">Multiple / Full Property</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="timeline" class="block text-sm font-medium text-neutral-300 mb-1.5">Target Start</label>
-                                <select id="timeline" name="timeline"
-                                    class="w-full bg-gm-black border border-gm-border focus:border-gm-slate focus:ring-1 focus:ring-gm-slate rounded-xl px-4 py-3 text-white outline-none transition-all">
-                                    <option value="As soon as possible">As soon as possible</option>
-                                    <option value="Within 1–2 months">Within 1–2 months</option>
-                                    <option value="3+ months out">3+ months out</option>
-                                    <option value="Just budgeting / planning">Just budgeting / planning</option>
-                                </select>
-                            </div>
+            <!-- Bottom Gallery CTA -->
+            <div class="mt-12 text-center">
+                <a href="#quote" class="inline-flex items-center gap-2 bg-gm-card hover:bg-neutral-800 border border-gm-border hover:border-gm-slate text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all">
+                    <span>Have a similar project in mind? Request a free estimate</span>
+                    <svg class="w-4 h-4 text-gm-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Photo Lightbox Modal -->
+    <div id="photoLightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <button type="button" id="closeLightboxBtn" aria-label="Close photo" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-gm-card border border-gm-border text-white hover:bg-gm-slate flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <button type="button" id="prevPhotoBtn" aria-label="Previous photo" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-gm-card/90 border border-gm-border text-white hover:bg-gm-slate flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto rounded-xl border border-gm-border shadow-2xl object-contain">
+            <div class="mt-4 text-center">
+                <span id="lightboxBadge" class="inline-block text-[11px] font-bold uppercase tracking-widest text-gm-slate mb-1"></span>
+                <h3 id="lightboxTitle" class="text-lg sm:text-xl font-bold text-white"></h3>
+                <p id="lightboxLocation" class="text-xs sm:text-sm text-neutral-400 mt-0.5 flex items-center justify-center gap-1.5"></p>
+            </div>
+        </div>
+
+        <button type="button" id="nextPhotoBtn" aria-label="Next photo" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-gm-card/90 border border-gm-border text-white hover:bg-gm-slate flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- Quote Intake Embed Section -->
+    <section id="quote" class="py-20 bg-gm-charcoal border-b border-gm-border">
                             <div>
                                 <label for="budgetRange" class="block text-sm font-medium text-neutral-300 mb-1.5">Estimated Budget</label>
                                 <select id="budgetRange" name="budgetRange"
@@ -388,7 +392,7 @@
     </section>
 
     <!-- Google Maps & Business Profile Section -->
-    <section id="location" class="py-20 bg-gm-charcoal border-b border-gm-border">
+    <section id="location" class="py-20 bg-gm-black border-b border-gm-border">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <!-- Left Info Column -->
@@ -455,7 +459,7 @@
                 <span class="text-xs text-neutral-500 hidden md:inline">&bull; Working Since 1996 &bull; Build With Us</span>
             </div>
             <p class="text-xs text-neutral-500">
-                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.6</span>
+                &copy; <span id="currentYear"></span> G&amp;M Contracting LLC. All rights reserved. <span class="text-neutral-700 ml-1">v1.7</span>
             </p>
         </div>
     </footer>
@@ -467,6 +471,172 @@
             businessEmail: "mattmedia91@gmail.com",
             googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbwE340qRtiSs8sTrR-r42xWynWfgvQZxLT22kihDCe-64jQ7bGFNNW01dQAC7mOxiSYyw/exec"
         };
+
+        /**
+         * PROJECT GALLERY PHOTOS
+         * How to add your iPhone photos:
+         * 1. Upload your geotagged photos into a folder named "images" in your GitHub repo
+         *    (e.g., images/job1.jpg, images/job2.jpg) — NOTE: Convert iPhone .HEIC photos to .JPG!
+         * 2. Update the src, title, location, and category below for each photo.
+         */
+        const GM_GALLERY_PHOTOS = [
+            {
+                src: "images/project-1.jpg",
+                title: "Custom Kitchen Remodel & Cabinetry",
+                location: "Sussex County, NJ",
+                category: "Trim & Cabinetry",
+                fallbackSvg: "Kitchen & Custom Cabinetry"
+            },
+            {
+                src: "images/project-2.jpg",
+                title: "Composite Deck & Outdoor Living Space",
+                location: "Wantage, NJ",
+                category: "Patios & Decks",
+                fallbackSvg: "Composite Deck Build"
+            },
+            {
+                src: "images/project-3.jpg",
+                title: "Full Interior Home Renovation",
+                location: "Vernon, NJ",
+                category: "Renovations",
+                fallbackSvg: "Full Home Rehab"
+            },
+            {
+                src: "images/project-4.jpg",
+                title: "Paver Patio & Backyard Hardscape",
+                location: "Sparta, NJ",
+                category: "Patios & Decks",
+                fallbackSvg: "Paver Patio & Walkways"
+            },
+            {
+                src: "images/project-5.jpg",
+                title: "Wainscoting, Crown Molding & Trim",
+                location: "Newton, NJ",
+                category: "Trim & Cabinetry",
+                fallbackSvg: "Finish Trimwork"
+            },
+            {
+                src: "images/project-6.jpg",
+                title: "Exterior Siding & Facade Upgrade",
+                location: "Northern NJ",
+                category: "Renovations",
+                fallbackSvg: "Exterior Design & Siding"
+            }
+        ];
+
+        // Render Gallery & Lightbox
+        const galleryGrid = document.getElementById('galleryGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('photoLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxLocation = document.getElementById('lightboxLocation');
+        const lightboxBadge = document.getElementById('lightboxBadge');
+
+        let filteredPhotos = [...GM_GALLERY_PHOTOS];
+        let currentPhotoIndex = 0;
+
+        function createPlaceholderDataUri(label) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <rect width="800" height="600" fill="#18181b"/>
+                <path d="M0 40h800M0 120h800M0 200h800M0 280h800M0 360h800M0 440h800M0 520h800M80 0v600M200 0v600M320 0v600M440 0v600M560 0v600M680 0v600" stroke="#27272a" stroke-width="1"/>
+                <path d="M335 245 L385 200 L420 232 L420 212 L440 212 L440 232 L470 232" stroke="#F4F4F5" stroke-width="10" fill="none" stroke-linecap="square"/>
+                <path d="M352 232 L352 272 C352 288, 362 293, 378 293 L462 293" stroke="#4E8098" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <text x="400" y="345" font-family="sans-serif" font-size="22" font-weight="bold" fill="#f4f4f5" text-anchor="middle">${label}</text>
+                <text x="400" y="378" font-family="sans-serif" font-size="14" fill="#71717a" text-anchor="middle">Upload photo to images/ folder in GitHub</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function renderGallery(filter = "all") {
+            filteredPhotos = filter === "all"
+                ? [...GM_GALLERY_PHOTOS]
+                : GM_GALLERY_PHOTOS.filter(p => p.category === filter);
+
+            galleryGrid.innerHTML = "";
+
+            filteredPhotos.forEach((photo, idx) => {
+                const placeholder = createPlaceholderDataUri(photo.fallbackSvg || photo.title);
+                const card = document.createElement('div');
+                card.className = "group bg-gm-card border border-gm-border hover:border-gm-slate/70 rounded-2xl overflow-hidden shadow-lg transition-all cursor-pointer flex flex-col";
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-gm-charcoal overflow-hidden">
+                        <img src="${photo.src}" alt="${photo.title} - ${photo.location}" loading="lazy"
+                            onerror="this.onerror=null; this.src='${placeholder}';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 bg-gm-black/85 backdrop-blur-sm border border-gm-border text-gm-slate text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                            ${photo.category}
+                        </span>
+                        <span class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-gm-black/80 border border-gm-border text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <h3 class="font-bold text-white text-base group-hover:text-gm-slate transition-colors">${photo.title}</h3>
+                        <p class="text-xs text-neutral-400 mt-2 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-gm-slate flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <span>${photo.location}</span>
+                        </p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(idx));
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            const photo = filteredPhotos[currentPhotoIndex];
+            if (!photo) return;
+            const placeholder = createPlaceholderDataUri(photo.fallbackSvg || photo.title);
+            lightboxImg.onerror = function () { this.onerror = null; this.src = placeholder; };
+            lightboxImg.src = photo.src;
+            lightboxImg.alt = photo.title;
+            lightboxBadge.textContent = photo.category;
+            lightboxTitle.textContent = photo.title;
+            lightboxLocation.innerHTML = `<svg class="w-4 h-4 text-gm-slate" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>${photo.location}</span>`;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+        document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+            currentPhotoIndex = (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+            openLightbox(currentPhotoIndex);
+        });
+        document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+            currentPhotoIndex = (currentPhotoIndex + 1) % filteredPhotos.length;
+            openLightbox(currentPhotoIndex);
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') document.getElementById('prevPhotoBtn').click();
+            if (e.key === 'ArrowRight') document.getElementById('nextPhotoBtn').click();
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-gm-slate', 'text-white');
+                    b.classList.add('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
+                });
+                btn.classList.remove('bg-gm-card', 'border', 'border-gm-border', 'text-neutral-300');
+                btn.classList.add('bg-gm-slate', 'text-white');
+                renderGallery(btn.dataset.filter);
+            });
+        });
+
+        renderGallery('all');
 
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
